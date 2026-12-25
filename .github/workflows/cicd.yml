@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with: { go-version-file: go.mod }
+      - name: Generate swagger docs
+        run: |
+          go install github.com/swaggo/swag/cmd/swag@v1.16.6
+          "$(go env GOPATH)/bin/swag" init -g cmd/core/main.go
       - uses: golangci/golangci-lint-action@v10
         with: { version: v2.8.0 }
       - run: go vet ./...
