@@ -9,10 +9,10 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/booking/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/booking/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 var allowedMasterAppointmentStatuses = map[model.AppointmentStatus]struct{}{

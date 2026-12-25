@@ -6,9 +6,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	minioPkg "github.com/Romaniwe/okoski.ru_backend/pkg/minio"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
+	minioPkg "github.com/Romaniwe/okoshki_backend/pkg/minio"
 )
 
 // AccountCreator определён здесь и реализуется модулем auth (duck typing).
@@ -18,7 +18,7 @@ type AccountCreator interface {
 	DeleteUserByID(ctx context.Context, id uuid.UUID) error
 }
 
-//go:generate mockgen -destination=../../../../mocks/users/repository/repository_mock.go -package=mock_users_repo github.com/Romaniwe/okoski.ru_backend/microservices/core/users/service IRepository
+//go:generate mockgen -destination=../../../../mocks/users/repository/repository_mock.go -package=mock_users_repo github.com/Romaniwe/okoshki_backend/microservices/core/users/service IRepository
 type IRepository interface {
 	GetMasterByUserID(ctx context.Context, userID uuid.UUID) (*model.Master, error)
 	GetMasterByID(ctx context.Context, id uuid.UUID) (*model.Master, error)

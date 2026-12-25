@@ -8,10 +8,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/catalog/dto"
-	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	usersDTO "github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
 )
 
 func (s *service) CreateServiceItem(ctx context.Context, masterID uuid.UUID, req dto.CreateServiceItemRequest) (*dto.ServiceItem, error) {

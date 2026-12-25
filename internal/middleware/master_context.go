@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	usersDTO "github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // MasterLookup — минимальный контракт для резолва мастера по user_id.

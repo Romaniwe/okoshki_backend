@@ -6,9 +6,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/reviews/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/reviews/dto"
 )
 
 func (s *service) CreateReview(ctx context.Context, userID uuid.UUID, req dto.CreateReviewRequest) (*dto.ReviewResponse, error) {

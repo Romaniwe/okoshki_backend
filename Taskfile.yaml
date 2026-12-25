@@ -11,7 +11,7 @@ vars:
   GCI: "{{.BIN_DIR}}/gci"
   GOFUMPT: "{{.BIN_DIR}}/gofumpt"
 
-  DOMAIN: okoski.ru
+  DOMAIN: okoshki.safonov.org
   EMAIL: safonov.300@yandex.ru
   CERTBOT_FLAGS: ""                # для проб: task init CERTBOT_FLAGS=--staging
   CERT_DIR: ./nginx/certs/live/{{.DOMAIN}}
@@ -37,7 +37,7 @@ tasks:
     deps: [install-formatters]
     cmds:
       - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GOFUMPT}} -extra -w {} +
-      - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GCI}} write -s standard -s default -s "prefix(github.com/Romaniwe/okoski.ru_backend/)" {} +
+      - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GCI}} write -s standard -s default -s "prefix(github.com/Romaniwe/okoshki_backend/)" {} +
 
   install-golangci-lint:
     desc: "Устанавливает golangci-lint в bin"

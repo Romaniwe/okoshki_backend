@@ -5,8 +5,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 // RegisterRoutes регистрирует маршруты каталога.

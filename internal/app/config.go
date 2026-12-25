@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/viper"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
 )
 
 type HTTPConfig struct {

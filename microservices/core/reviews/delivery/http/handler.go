@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/reviews/dto"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/reviews/dto"
 )
 
 type IService interface {

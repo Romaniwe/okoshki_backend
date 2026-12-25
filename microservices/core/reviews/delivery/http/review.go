@@ -8,9 +8,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/reviews/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/reviews/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // @Summary      Оставить отзыв

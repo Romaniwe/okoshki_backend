@@ -6,10 +6,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/booking/dto"
-	catalogDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/catalog/dto"
-	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/booking/dto"
+	catalogDTO "github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	usersDTO "github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
 )
 
 type AppointmentRepository interface {

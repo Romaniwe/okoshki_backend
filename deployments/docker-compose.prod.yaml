@@ -16,7 +16,7 @@ x-minio-common: &minio-common
 
 services:
   core:
-    image: ghcr.io/romaniwe/okoski.ru_backend/core:${TAG:?TAG is required}
+    image: ghcr.io/romaniwe/okoshki_backend/core:${TAG:?TAG is required}
     container_name: okoshki-core-service
     restart: always
     env_file:
@@ -64,7 +64,7 @@ services:
         condition: service_healthy
 
   nginx:
-    image: ghcr.io/romaniwe/okoski.ru_backend/nginx:${TAG:?TAG is required}
+    image: ghcr.io/romaniwe/okoshki_backend/nginx:${TAG:?TAG is required}
     container_name: okoshki-nginx-frontend
     restart: always
     ports:

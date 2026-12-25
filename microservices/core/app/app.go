@@ -12,12 +12,12 @@ import (
 	"github.com/gorilla/mux"
 	httpSwagger "github.com/swaggo/http-swagger"
 
-	_ "github.com/Romaniwe/okoski.ru_backend/docs"
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/internal/server"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/closer"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/logger"
+	_ "github.com/Romaniwe/okoshki_backend/docs"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/server"
+	"github.com/Romaniwe/okoshki_backend/pkg/closer"
+	"github.com/Romaniwe/okoshki_backend/pkg/logger"
 )
 
 type App struct {

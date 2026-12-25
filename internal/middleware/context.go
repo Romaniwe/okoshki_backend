@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/Romaniwe/okoski.ru_backend/pkg/jwtmanager"
+	"github.com/Romaniwe/okoshki_backend/pkg/jwtmanager"
 )
 
 type ctxKey string

@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/app"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/logger"
+	"github.com/Romaniwe/okoshki_backend/internal/app"
+	"github.com/Romaniwe/okoshki_backend/pkg/logger"
 )
 
 type Server struct {

@@ -15,7 +15,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/app"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/app"
 )
 
 func main() {

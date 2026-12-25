@@ -6,7 +6,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
 )
 
 func mapAppointmentErrors(err error) error {

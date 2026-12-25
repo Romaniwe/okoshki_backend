@@ -6,10 +6,10 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 const (

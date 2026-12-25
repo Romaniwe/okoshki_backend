@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE_PREFIX: ghcr.io/romaniwe/okoski.ru_backend
+  IMAGE_PREFIX: ghcr.io/romaniwe/okoshki_backend
 
 jobs:
   test:

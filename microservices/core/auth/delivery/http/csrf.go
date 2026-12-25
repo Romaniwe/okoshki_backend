@@ -5,9 +5,9 @@ import (
 
 	"github.com/gorilla/csrf"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/auth/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/auth/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // GetCSRFToken обрабатывает запрос на получение CSRF токена.

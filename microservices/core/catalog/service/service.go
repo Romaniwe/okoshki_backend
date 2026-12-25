@@ -7,13 +7,13 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/catalog/dto"
-	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	minioPkg "github.com/Romaniwe/okoski.ru_backend/pkg/minio"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	usersDTO "github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
+	minioPkg "github.com/Romaniwe/okoshki_backend/pkg/minio"
 )
 
-//go:generate mockgen -destination=../../../../mocks/catalog/repository/repository_mock.go -package=mock_catalog_repo github.com/Romaniwe/okoski.ru_backend/microservices/core/catalog/service IRepository
+//go:generate mockgen -destination=../../../../mocks/catalog/repository/repository_mock.go -package=mock_catalog_repo github.com/Romaniwe/okoshki_backend/microservices/core/catalog/service IRepository
 type IRepository interface {
 	GetCategoryByID(ctx context.Context, id uuid.UUID) (*model.Category, error)
 	GetAllCategories(ctx context.Context) ([]model.Category, error)

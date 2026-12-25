@@ -6,9 +6,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/mailru/easyjson"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
-	"github.com/Romaniwe/okoski.ru_backend/microservices/core/booking/dto"
-	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/booking/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // GetAvailableSlots godoc

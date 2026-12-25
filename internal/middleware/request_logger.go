@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Romaniwe/okoski.ru_backend/pkg/logger"
+	"github.com/Romaniwe/okoshki_backend/pkg/logger"
 )
 
 const (

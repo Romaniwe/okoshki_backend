@@ -1,4 +1,4 @@
-module github.com/Romaniwe/okoski.ru_backend
+module github.com/Romaniwe/okoshki_backend
 
 go 1.25.0
 

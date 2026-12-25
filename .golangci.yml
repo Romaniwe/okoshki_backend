@@ -102,5 +102,5 @@ formatters: # Форматтеры кода (проверка стиля)
       sections: # Порядок группировки импортов
         - Standard  # Стандартная библиотека
         - Default   # Сторонние зависимости
-        - Prefix(github.com/Romaniwe/okoski.ru_backend/)  # Локальные импорты проекта
+        - Prefix(github.com/Romaniwe/okoshki_backend/)  # Локальные импорты проекта
       no-inline-comments: false  # Разрешить комментарии после импортов
