@@ -1,10 +1,10 @@
 version: "3"
-dotenv: [".env.dev"]
 
 vars:
   GOLANGCI_LINT_VERSION: "v2.8.0"
   GCI_VERSION: "v0.13.7"
   GOFUMPT_VERSION: "v0.9.2"
+  SWAG_VERSION: "v1.16.6"
 
   BIN_DIR: "{{.ROOT_DIR}}/bin"
   GOLANGCI_LINT: "{{.BIN_DIR}}/golangci-lint"
@@ -12,13 +12,14 @@ vars:
   GOFUMPT: "{{.BIN_DIR}}/gofumpt"
 
   DOMAIN: okoski.ru
-  EMAIL: safonov.300@yandex.ru            
+  EMAIL: safonov.300@yandex.ru
   CERTBOT_FLAGS: ""                # для проб: task init CERTBOT_FLAGS=--staging
   CERT_DIR: ./nginx/certs/live/{{.DOMAIN}}
 
+  # Каждое окружение читает только свой env-файл через --env-file.
+  # Глобального dotenv нет, чтобы dev-переменные не попадали в PROD.
   DEV: docker compose -f deployments/docker-compose.dev.yaml --env-file .env.dev
-  PROD: TAG={{.TAG | default "latest"}} docker compose -f deployments/docker-compose.prod.yaml --env-file .env.prod
-
+  PROD: TAG=${TAG:-latest} docker compose -f deployments/docker-compose.prod.yaml --env-file .env.prod
 tasks:
   install-formatters:
     desc: "Устанавливает форматтеры gci и gofumpt в ./bin"
@@ -54,16 +55,17 @@ tasks:
       - "{{.GOLANGCI_LINT}} run ./... --config=.golangci.yml"
 
   env-up:
-    desc: "Поднимает БД для локальной разработки"
+    desc: "DEV: поднимает БД для локальной разработки"
     cmds:
       - "{{.DEV}} up -d db"
 
   env-down:
-    desc: "Останавливает БД"
+    desc: "DEV: останавливает БД"
     cmds:
       - "{{.DEV}} stop db"
 
   migrate-create:
+    desc: "DEV: создаёт файлы миграции. Пример: task migrate-create seq=init"
     silent: true
     cmds:
       - |
@@ -73,17 +75,21 @@ tasks:
         {{.DEV}} run --rm migrate create -ext sql -dir /migrations -seq {{.seq}}
 
   migrate-up:
+    desc: "DEV: применяет миграции"
     cmds:
       - task: migrate-action
         vars: { action: up }
 
   migrate-down:
+    desc: "DEV: откатывает миграции"
     cmds:
       - task: migrate-action
         vars: { action: down }
 
+  # Только эта задача читает DB_* из .env.dev
   migrate-action:
     silent: true
+    dotenv: [".env.dev"]
     cmds:
       - |
         if [ -z "{{.action}}" ]; then
@@ -97,7 +103,7 @@ tasks:
   swagger:
     desc: "Генерирует swagger-документацию"
     cmds:
-      - swag init -g cmd/core/main.go
+      - go run github.com/swaggo/swag/cmd/swag@{{.SWAG_VERSION}} init -g cmd/core/main.go
       - echo "http://localhost:8080/swagger/index.html"
 
   up-dev:
@@ -133,7 +139,8 @@ tasks:
     cmds:
       - "{{.DEV}} ps"
 
-  # PROD: образы берутся из GHCR, собирать на сервере не нужно
+  # PROD: образы берутся из GHCR, собирать на сервере не нужно.
+  # Требует .env.prod на сервере (в git его нет).
   up-prod:
     desc: "PROD: pull и запуск. Пример: task up-prod TAG=<sha>"
     cmds:

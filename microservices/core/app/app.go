@@ -102,6 +102,10 @@ func (a *App) initHTTPServer() error {
 	authMiddleware := middleware.NewAuthMiddleware(a.di.JWTManager())
 
 	router := mux.NewRouter()
+	router.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
+	}).Methods(http.MethodGet)
 	router.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)
 
 	api := router.PathPrefix("/api/v1").Subrouter()
