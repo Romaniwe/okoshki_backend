@@ -27,6 +27,7 @@ import (
 )
 
 type diContainer struct {
+	//nolint:containedctx // контекст приложения нужен для ленивой инициализации зависимостей
 	ctx    context.Context
 	cfg    *Config
 	logger logger.Logger

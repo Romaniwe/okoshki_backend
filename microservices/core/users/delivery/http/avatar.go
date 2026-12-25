@@ -6,8 +6,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
 	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
 	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
 )
 
@@ -55,7 +55,7 @@ func (h *handler) UploadMasterAvatar(w http.ResponseWriter, r *http.Request) {
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["file"]
 	if len(fileHeaders) == 0 {
@@ -127,7 +127,7 @@ func (h *handler) UploadClientAvatar(w http.ResponseWriter, r *http.Request) {
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["file"]
 	if len(fileHeaders) == 0 {

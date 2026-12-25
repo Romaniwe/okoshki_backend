@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -247,6 +248,7 @@ func easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(in
 		in.Consumed()
 	}
 }
+
 func easyjson1717d861EncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(out *jwriter.Writer, in ServiceWithMaster) {
 	out.RawByte('{')
 	first := true
@@ -402,6 +404,7 @@ func (v *ServiceWithMaster) UnmarshalJSON(data []byte) error {
 func (v *ServiceWithMaster) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(l, v)
 }
+
 func easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(in *jlexer.Lexer, out *ServiceItem) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -528,6 +531,7 @@ func easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(i
 		in.Consumed()
 	}
 }
+
 func easyjson1717d861EncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(out *jwriter.Writer, in ServiceItem) {
 	out.RawByte('{')
 	first := true
@@ -623,6 +627,7 @@ func (v *ServiceItem) UnmarshalJSON(data []byte) error {
 func (v *ServiceItem) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(l, v)
 }
+
 func easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(in *jlexer.Lexer, out *CreateServiceItemRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -739,6 +744,7 @@ func easyjson1717d861DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(i
 		in.Consumed()
 	}
 }
+
 func easyjson1717d861EncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(out *jwriter.Writer, in CreateServiceItemRequest) {
 	out.RawByte('{')
 	first := true

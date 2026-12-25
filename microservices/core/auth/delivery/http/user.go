@@ -5,9 +5,9 @@ import (
 	"regexp"
 	"time"
 
-	easyjson "github.com/mailru/easyjson"
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
+	easyjson "github.com/mailru/easyjson"
 
 	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/auth/dto"

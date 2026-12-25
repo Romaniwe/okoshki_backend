@@ -136,7 +136,7 @@ func (a *App) Run(ctx context.Context) error {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		if err := a.httpServer.Run(); err != nil && err != http.ErrServerClosed {
+		if err := a.httpServer.Run(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			serverErrors <- fmt.Errorf("http server error: %w", err)
 		}
 	}()
@@ -150,7 +150,7 @@ func (a *App) Run(ctx context.Context) error {
 		a.logger.Infof("shutting down servers due to context cancellation...")
 	}
 
-	if err := a.Stop(); err != nil {
+	if err := a.Stop(ctx); err != nil {
 		return fmt.Errorf("failed to gracefully stop application: %w", err)
 	}
 
@@ -159,15 +159,17 @@ func (a *App) Run(ctx context.Context) error {
 	return nil
 }
 
-func (a *App) Stop() error {
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), a.cfg.Auth.HTTP.ShutdownTimeout)
+func (a *App) Stop(ctx context.Context) error {
+	baseCtx := context.WithoutCancel(ctx)
+
+	shutdownCtx, cancel := context.WithTimeout(baseCtx, a.cfg.Auth.HTTP.ShutdownTimeout)
 	defer cancel()
 
 	if err := a.httpServer.Shutdown(shutdownCtx); err != nil {
 		a.logger.Errorf("http server shutdown error: %v", err)
 	}
 
-	closerCtx, closerCancel := context.WithTimeout(context.Background(), a.cfg.Auth.HTTP.ShutdownTimeout)
+	closerCtx, closerCancel := context.WithTimeout(baseCtx, a.cfg.Auth.HTTP.ShutdownTimeout)
 	defer closerCancel()
 
 	return a.closer.CloseAll(closerCtx)

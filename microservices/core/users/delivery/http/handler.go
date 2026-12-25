@@ -4,8 +4,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/gorilla/mux"
 	"github.com/google/uuid"
+	"github.com/gorilla/mux"
 
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
 	"github.com/Romaniwe/okoski.ru_backend/pkg/jwtmanager"

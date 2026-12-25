@@ -50,7 +50,7 @@ func (h *handler) CreateServiceItem(w http.ResponseWriter, r *http.Request) {
 
 	var req dto.CreateServiceItemRequest
 	if err := easyjson.UnmarshalFromReader(r.Body, &req); err != nil {
-		log.Warnf("[%s]: failed to unmarshal request: %v", op, err) 
+		log.Warnf("[%s]: failed to unmarshal request: %v", op, err)
 		response.BadRequestJSON(w)
 		return
 	}

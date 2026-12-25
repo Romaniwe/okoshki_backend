@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -87,6 +88,7 @@ func easyjson6a91a67cDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(in
 		in.Consumed()
 	}
 }
+
 func easyjson6a91a67cEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(out *jwriter.Writer, in Category) {
 	out.RawByte('{')
 	first := true

@@ -8,8 +8,8 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/Romaniwe/okoski.ru_backend/internal/model"
-	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/booking/dto"
+	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
 )
 
 var validTransitions = map[model.AppointmentStatus][]model.AppointmentStatus{
@@ -30,7 +30,7 @@ func isValidTransition(current, next model.AppointmentStatus) bool {
 	return false
 }
 
-func (s *service) UpdateAppointmentStatus(ctx context.Context, actorID uuid.UUID, appointmentID uuid.UUID, req dto.UpdateAppointmentStatusRequest, isClient bool) error {
+func (s *service) UpdateAppointmentStatus(ctx context.Context, actorID, appointmentID uuid.UUID, req dto.UpdateAppointmentStatusRequest, isClient bool) error {
 	const op = "booking.service.UpdateAppointmentStatus"
 
 	appt, err := s.repo.GetAppointmentByID(ctx, appointmentID)
@@ -45,11 +45,9 @@ func (s *service) UpdateAppointmentStatus(ctx context.Context, actorID uuid.UUID
 		if req.Status != string(model.StatusCancelled) {
 			return fmt.Errorf("[%s]: client can only cancel appointments", op)
 		}
-	} else {
+	} else if appt.MasterID != actorID {
 		// actorID здесь - это MasterID
-		if appt.MasterID != actorID {
-			return fmt.Errorf("[%s]: access denied", op)
-		}
+		return fmt.Errorf("[%s]: access denied", op)
 	}
 
 	newStatus := model.AppointmentStatus(req.Status)

@@ -14,8 +14,10 @@ import (
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
 )
 
-var emailRe = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
-var phoneRe = regexp.MustCompile(`^\+[1-9][0-9]{6,14}$`)
+var (
+	emailRe = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
+	phoneRe = regexp.MustCompile(`^\+[1-9][0-9]{6,14}$`)
+)
 
 func (s *service) RegisterMaster(ctx context.Context, req dto.RegisterMasterRequest) (*dto.RegisterMasterResponse, error) {
 	const op = "users.service.RegisterMaster"
@@ -167,43 +169,41 @@ func (s *service) GetMastersByIDs(ctx context.Context, ids []uuid.UUID) ([]model
 	return s.repo.GetMastersByIDs(ctx, ids)
 }
 
+func runeLenOK(s *string, lo, hi int) bool {
+	if s == nil {
+		return true
+	}
+	n := utf8.RuneCountInString(*s)
+	return n >= lo && n <= hi
+}
+
+func validateUpdateMasterRequest(req dto.UpdateMasterRequest) error {
+	if !runeLenOK(req.FirstName, 2, 70) ||
+		!runeLenOK(req.LastName, 2, 70) ||
+		!runeLenOK(req.Bio, 10, 500) ||
+		!runeLenOK(req.City, 2, 100) ||
+		!runeLenOK(req.Address, 2, 300) {
+		return domain.ErrInvalidInput
+	}
+
+	if req.Phone != nil && !phoneRe.MatchString(*req.Phone) {
+		return domain.ErrInvalidInput
+	}
+
+	if req.Timezone != nil {
+		if _, err := time.LoadLocation(*req.Timezone); err != nil {
+			return domain.ErrInvalidTimezone
+		}
+	}
+
+	return nil
+}
+
 func (s *service) UpdateMaster(ctx context.Context, userID uuid.UUID, req dto.UpdateMasterRequest) (*dto.Master, error) {
 	const op = "users.service.UpdateMaster"
 
-	if req.FirstName != nil {
-		if n := utf8.RuneCountInString(*req.FirstName); n < 2 || n > 70 {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.LastName != nil {
-		if n := utf8.RuneCountInString(*req.LastName); n < 2 || n > 70 {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.Bio != nil {
-		if n := utf8.RuneCountInString(*req.Bio); n < 10 || n > 500 {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.City != nil {
-		if n := utf8.RuneCountInString(*req.City); n < 2 || n > 100 {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.Address != nil {
-		if n := utf8.RuneCountInString(*req.Address); n < 2 || n > 300 {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.Phone != nil {
-		if !phoneRe.MatchString(*req.Phone) {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidInput)
-		}
-	}
-	if req.Timezone != nil {
-		if _, err := time.LoadLocation(*req.Timezone); err != nil {
-			return nil, fmt.Errorf("[%s]: %w", op, domain.ErrInvalidTimezone)
-		}
+	if err := validateUpdateMasterRequest(req); err != nil {
+		return nil, fmt.Errorf("[%s]: %w", op, err)
 	}
 
 	master, err := s.repo.UpdateMaster(ctx, userID, req)

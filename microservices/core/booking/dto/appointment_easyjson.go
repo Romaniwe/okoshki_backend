@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -82,6 +83,7 @@ func easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto(in
 		in.Consumed()
 	}
 }
+
 func easyjson41838e95EncodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto(out *jwriter.Writer, in GetAvailableSlotsResponse) {
 	out.RawByte('{')
 	first := true
@@ -144,6 +146,7 @@ func (v *GetAvailableSlotsResponse) UnmarshalJSON(data []byte) error {
 func (v *GetAvailableSlotsResponse) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto(l, v)
 }
+
 func easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto1(in *jlexer.Lexer, out *CreateAppointmentRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -194,6 +197,7 @@ func easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto1(i
 		in.Consumed()
 	}
 }
+
 func easyjson41838e95EncodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto1(out *jwriter.Writer, in CreateAppointmentRequest) {
 	out.RawByte('{')
 	first := true
@@ -239,6 +243,7 @@ func (v *CreateAppointmentRequest) UnmarshalJSON(data []byte) error {
 func (v *CreateAppointmentRequest) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto1(l, v)
 }
+
 func easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto2(in *jlexer.Lexer, out *AppointmentResponse) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -323,6 +328,7 @@ func easyjson41838e95DecodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto2(i
 		in.Consumed()
 	}
 }
+
 func easyjson41838e95EncodeGithubComRBSTeamOkoshkiMicroservicesCoreBookingDto2(out *jwriter.Writer, in AppointmentResponse) {
 	out.RawByte('{')
 	first := true

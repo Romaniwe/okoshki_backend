@@ -6,9 +6,9 @@ import (
 
 	"github.com/gorilla/mux"
 
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
 	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
 	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
 )
 
@@ -62,7 +62,7 @@ func (h *handler) UploadPortfolioPhotos(w http.ResponseWriter, r *http.Request) 
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["files"]
 	if len(fileHeaders) == 0 {

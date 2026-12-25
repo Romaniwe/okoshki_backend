@@ -9,9 +9,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
 	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
 	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
-	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
 	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
 )
 

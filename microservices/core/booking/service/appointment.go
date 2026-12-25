@@ -108,4 +108,3 @@ func (s *service) CreateAppointment(ctx context.Context, clientID uuid.UUID, req
 		ClientComment: appt.ClientComment,
 	}, nil
 }
-

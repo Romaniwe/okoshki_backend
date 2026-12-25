@@ -206,7 +206,7 @@ func (r *repository) UpdateAppointmentStatus(ctx context.Context, id uuid.UUID, 
 	return nil
 }
 
-func (r *repository) DeleteManualBlock(ctx context.Context, id uuid.UUID, masterID uuid.UUID) error {
+func (r *repository) DeleteManualBlock(ctx context.Context, id, masterID uuid.UUID) error {
 	const op = "booking.repository.postgres.DeleteManualBlock"
 
 	query := `DELETE FROM appointments WHERE id = $1 AND master_id = $2 AND is_manual_block = true`

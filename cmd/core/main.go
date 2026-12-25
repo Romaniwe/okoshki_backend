@@ -10,6 +10,7 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"log"
 	"os/signal"
 	"syscall"
@@ -18,6 +19,12 @@ import (
 )
 
 func main() {
+	if err := run(); err != nil {
+		log.Fatalf("%v", err)
+	}
+}
+
+func run() error {
 	configPath := parseFlags()
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
@@ -25,12 +32,14 @@ func main() {
 
 	auth, err := app.NewApp(ctx, configPath)
 	if err != nil {
-		log.Fatalf("application init failed: %v", err)
+		return fmt.Errorf("application init failed: %w", err)
 	}
 
 	if err := auth.Run(ctx); err != nil {
-		log.Printf("application run failed: %v", err)
+		return fmt.Errorf("application run failed: %w", err)
 	}
+
+	return nil
 }
 
 func parseFlags() string {

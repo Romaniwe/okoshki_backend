@@ -144,9 +144,7 @@ func handlePostgresError(err error) error {
 		if pgErr.Code == "23505" {
 			return domain.ErrConflict
 		}
-		
 	}
-	
 
 	return err
 }

@@ -36,7 +36,7 @@ tasks:
     deps: [install-formatters]
     cmds:
       - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GOFUMPT}} -extra -w {} +
-      - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GCI}} write -s standard -s default -s "prefix(github.com/RBS-Team/Okoshki/)" {} +
+      - find . -type f -name '*.go' ! -path '*/mocks/*' -exec {{.GCI}} write -s standard -s default -s "prefix(github.com/Romaniwe/okoski.ru_backend/)" {} +
 
   install-golangci-lint:
     desc: "Устанавливает golangci-lint в bin"

@@ -16,7 +16,6 @@ import (
 type AccountCreator interface {
 	CreateUser(ctx context.Context, email, password, role string) (uuid.UUID, error)
 	DeleteUserByID(ctx context.Context, id uuid.UUID) error
-	
 }
 
 //go:generate mockgen -destination=../../../../mocks/users/repository/repository_mock.go -package=mock_users_repo github.com/Romaniwe/okoski.ru_backend/microservices/core/users/service IRepository

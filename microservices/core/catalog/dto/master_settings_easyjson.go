@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -69,6 +70,7 @@ func easyjsonFe2a3464DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(in
 		in.Consumed()
 	}
 }
+
 func easyjsonFe2a3464EncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(out *jwriter.Writer, in UpsertMasterSettingsRequest) {
 	out.RawByte('{')
 	first := true
@@ -115,6 +117,7 @@ func (v *UpsertMasterSettingsRequest) UnmarshalJSON(data []byte) error {
 func (v *UpsertMasterSettingsRequest) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjsonFe2a3464DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(l, v)
 }
+
 func easyjsonFe2a3464DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(in *jlexer.Lexer, out *MasterSettings) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -157,6 +160,7 @@ func easyjsonFe2a3464DecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(i
 		in.Consumed()
 	}
 }
+
 func easyjsonFe2a3464EncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(out *jwriter.Writer, in MasterSettings) {
 	out.RawByte('{')
 	first := true

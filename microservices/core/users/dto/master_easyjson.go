@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -181,6 +182,7 @@ func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto(in *
 		in.Consumed()
 	}
 }
+
 func easyjsonB30beec6EncodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto(out *jwriter.Writer, in UpdateMasterRequest) {
 	out.RawByte('{')
 	first := true
@@ -307,6 +309,7 @@ func (v *UpdateMasterRequest) UnmarshalJSON(data []byte) error {
 func (v *UpdateMasterRequest) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto(l, v)
 }
+
 func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto1(in *jlexer.Lexer, out *RegisterMasterResponse) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -361,6 +364,7 @@ func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto1(in 
 		in.Consumed()
 	}
 }
+
 func easyjsonB30beec6EncodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto1(out *jwriter.Writer, in RegisterMasterResponse) {
 	out.RawByte('{')
 	first := true
@@ -416,6 +420,7 @@ func (v *RegisterMasterResponse) UnmarshalJSON(data []byte) error {
 func (v *RegisterMasterResponse) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto1(l, v)
 }
+
 func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto2(in *jlexer.Lexer, out *RegisterMasterRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -536,6 +541,7 @@ func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto2(in 
 		in.Consumed()
 	}
 }
+
 func easyjsonB30beec6EncodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto2(out *jwriter.Writer, in RegisterMasterRequest) {
 	out.RawByte('{')
 	first := true
@@ -626,6 +632,7 @@ func (v *RegisterMasterRequest) UnmarshalJSON(data []byte) error {
 func (v *RegisterMasterRequest) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto2(l, v)
 }
+
 func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto3(in *jlexer.Lexer, out *Master) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -772,6 +779,7 @@ func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto3(in 
 		in.Consumed()
 	}
 }
+
 func easyjsonB30beec6EncodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto3(out *jwriter.Writer, in Master) {
 	out.RawByte('{')
 	first := true
@@ -877,6 +885,7 @@ func (v *Master) UnmarshalJSON(data []byte) error {
 func (v *Master) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto3(l, v)
 }
+
 func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto4(in *jlexer.Lexer, out *CreateMasterRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -985,6 +994,7 @@ func easyjsonB30beec6DecodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto4(in 
 		in.Consumed()
 	}
 }
+
 func easyjsonB30beec6EncodeGithubComRBSTeamOkoshkiMicroservicesCoreUsersDto4(out *jwriter.Writer, in CreateMasterRequest) {
 	out.RawByte('{')
 	first := true
