@@ -7,6 +7,6 @@
 - [Сафонов Роман](https://github.com/Romaniwe)
 ### Менторы
 ## Связанные проекты
-Ссылка на фронтенд: 
+[Репозиторий фронта](https://github.com/Romaniwe/okoshki_frontend)
 ## Реализация
-Ссылка на deploy
+Ссылка на deploy: https://okoshki.safonov.org
