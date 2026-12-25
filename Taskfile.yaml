@@ -165,7 +165,7 @@ tasks:
       - |
         {{.PROD}} run --rm --entrypoint certbot certbot certonly --webroot -w /var/www/certbot \
           --email {{.EMAIL}} --agree-tos --no-eff-email {{.CERTBOT_FLAGS}} \
-          -d {{.DOMAIN}} -d www.{{.DOMAIN}}
+          -d {{.DOMAIN}}
       - "{{.PROD}} start certbot"
       - "{{.PROD}} exec nginx nginx -s reload"
     status:
