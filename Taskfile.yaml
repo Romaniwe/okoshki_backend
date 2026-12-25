@@ -12,7 +12,7 @@ vars:
   GOFUMPT: "{{.BIN_DIR}}/gofumpt"
 
   DOMAIN: okoski.ru
-  EMAIL: your@email.com            # замените на свой или task init EMAIL=...
+  EMAIL: safonov.300@yandex.ru            
   CERTBOT_FLAGS: ""                # для проб: task init CERTBOT_FLAGS=--staging
   CERT_DIR: ./nginx/certs/live/{{.DOMAIN}}
 
