@@ -5,8 +5,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/auth/dto"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/auth/dto"
 )
 
 type UserSaver interface {

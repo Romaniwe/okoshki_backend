@@ -7,11 +7,11 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/microservices/core/users/dto"
-	"github.com/RBS-Team/Okoshki/pkg/jwtmanager"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoski.ru_backend/pkg/jwtmanager"
 )
 
-//go:generate mockgen -destination=../../../../mocks/users/service/service_mock.go -package=mock_users_service github.com/RBS-Team/Okoshki/microservices/core/users/delivery/http IService
+//go:generate mockgen -destination=../../../../mocks/users/service/service_mock.go -package=mock_users_service github.com/Romaniwe/okoski.ru_backend/microservices/core/users/delivery/http IService
 type IService interface {
 	RegisterMaster(ctx context.Context, req dto.RegisterMasterRequest) (*dto.RegisterMasterResponse, error)
 	RegisterClient(ctx context.Context, req dto.RegisterClientRequest) (*dto.RegisterClientResponse, error)

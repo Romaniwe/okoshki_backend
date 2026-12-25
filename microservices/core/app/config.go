@@ -6,9 +6,9 @@ import (
 
 	"github.com/spf13/viper"
 
-	"github.com/RBS-Team/Okoshki/internal/app"
-	minioPkg "github.com/RBS-Team/Okoshki/pkg/minio"
-	"github.com/RBS-Team/Okoshki/pkg/postgres"
+	"github.com/Romaniwe/okoski.ru_backend/internal/app"
+	minioPkg "github.com/Romaniwe/okoski.ru_backend/pkg/minio"
+	"github.com/Romaniwe/okoski.ru_backend/pkg/postgres"
 )
 
 type Config struct {

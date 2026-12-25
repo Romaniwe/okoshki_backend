@@ -6,7 +6,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
 )
 
 func mapErrors(err error) error {

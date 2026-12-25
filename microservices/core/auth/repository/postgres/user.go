@@ -9,8 +9,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
 )
 
 func (r *repository) CreateUser(ctx context.Context, user model.User) error {

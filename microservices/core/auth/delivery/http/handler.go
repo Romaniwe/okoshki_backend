@@ -6,12 +6,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/auth/dto"
-	"github.com/RBS-Team/Okoshki/pkg/jwtmanager"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/auth/dto"
+	"github.com/Romaniwe/okoski.ru_backend/pkg/jwtmanager"
 )
 
-//go:generate mockgen -destination=../../../../mocks/auth/service/service_mock.go -package=mock_auth_service github.com/RBS-Team/Okoshki/microservices/core/auth/delivery/http IService
+//go:generate mockgen -destination=../../../../mocks/auth/service/service_mock.go -package=mock_auth_service github.com/Romaniwe/okoski.ru_backend/microservices/core/auth/delivery/http IService
 type IService interface {
 	Login(ctx context.Context, req dto.LoginRequest) (*dto.LoginResponse, error)
 	DeleteUserByID(ctx context.Context, userID uuid.UUID) error

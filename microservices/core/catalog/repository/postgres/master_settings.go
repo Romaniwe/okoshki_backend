@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
 )
 
 // GetMasterSettings возвращает настройки мастера. Если строки нет — domain.ErrNotFound.

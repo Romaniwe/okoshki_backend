@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
 )
 
 func (r *repository) CreateReview(ctx context.Context, review model.Review) (*model.Review, error) {

@@ -7,9 +7,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/microservices/core/catalog/dto"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoski.ru_backend/internal/middleware"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/catalog/dto"
+	"github.com/Romaniwe/okoski.ru_backend/pkg/response"
 )
 
 // ListWorkIntervals godoc

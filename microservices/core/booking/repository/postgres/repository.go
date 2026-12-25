@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
 )
 
 type Repository interface {

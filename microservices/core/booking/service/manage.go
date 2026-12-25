@@ -7,9 +7,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	usersDTO "github.com/RBS-Team/Okoshki/microservices/core/users/dto"
-	"github.com/RBS-Team/Okoshki/microservices/core/booking/dto"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	usersDTO "github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/booking/dto"
 )
 
 var validTransitions = map[model.AppointmentStatus][]model.AppointmentStatus{

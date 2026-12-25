@@ -9,9 +9,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/users/dto"
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
 )
 
 func (r *repository) CreateMaster(ctx context.Context, master model.Master) error {

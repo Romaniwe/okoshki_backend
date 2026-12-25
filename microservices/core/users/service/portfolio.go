@@ -7,10 +7,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/users/dto"
-	minioPkg "github.com/RBS-Team/Okoshki/pkg/minio"
+	"github.com/Romaniwe/okoski.ru_backend/internal/domain"
+	"github.com/Romaniwe/okoski.ru_backend/internal/model"
+	"github.com/Romaniwe/okoski.ru_backend/microservices/core/users/dto"
+	minioPkg "github.com/Romaniwe/okoski.ru_backend/pkg/minio"
 )
 
 const portfolioBucket = "okoshki-portfolio"

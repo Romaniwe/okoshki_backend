@@ -18,7 +18,7 @@ services:
   core:
     build:
       context: ../
-      dockerfile: docker/core.Dockerfile
+      dockerfile: deployments/docker/core.Dockerfile 
     container_name: okoshki-core-service
     restart: always
     ports:
