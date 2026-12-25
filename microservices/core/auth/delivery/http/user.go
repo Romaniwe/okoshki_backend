@@ -5,13 +5,13 @@ import (
 	"regexp"
 	"time"
 
-	easyjson "github.com/mailru/easyjson"
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
+	easyjson "github.com/mailru/easyjson"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/microservices/core/auth/dto"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/auth/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 const sessionTokenCookie = "session_token"

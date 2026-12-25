@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
 )
 
 type Repository interface {

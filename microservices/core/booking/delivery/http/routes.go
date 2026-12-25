@@ -5,8 +5,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 func (h *handler) RegisterRoutes(public, protected, csrfProtected *mux.Router) {

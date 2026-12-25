@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 type Repository interface {
@@ -17,7 +17,7 @@ type Repository interface {
 	GetAppointmentsByMasterID(ctx context.Context, masterID uuid.UUID, start, end time.Time, status model.AppointmentStatus) ([]model.Appointment, error)
 	GetAppointmentByID(ctx context.Context, id uuid.UUID) (*model.Appointment, error)
 	UpdateAppointmentStatus(ctx context.Context, id uuid.UUID, status model.AppointmentStatus, masterNote *string) error
-	DeleteManualBlock(ctx context.Context, id uuid.UUID, masterID uuid.UUID) error
+	DeleteManualBlock(ctx context.Context, id, masterID uuid.UUID) error
 }
 
 type repository struct {

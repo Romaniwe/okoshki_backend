@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/RBS-Team/Okoshki/pkg/logger"
+	"github.com/Romaniwe/okoshki_backend/pkg/logger"
 )
 
 type closeFn struct {

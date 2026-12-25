@@ -5,8 +5,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 func (h *handler) RegisterRoutes(public, protected, csrfProtected *mux.Router) {
@@ -17,7 +17,7 @@ func (h *handler) RegisterRoutes(public, protected, csrfProtected *mux.Router) {
 	public.HandleFunc("/masters/{id}", h.GetMasterByID).Methods(http.MethodGet, http.MethodOptions)
 	public.HandleFunc("/masters/{masterID}/portfolio", h.GetPortfolioPhotos).Methods(http.MethodGet, http.MethodOptions)
 	public.HandleFunc("/categories/{id}/masters", h.GetMastersByCategory).Methods(http.MethodGet, http.MethodOptions)
-	
+
 	masterProtected := csrfProtected.PathPrefix("").Subrouter()
 	masterProtected.Use(middleware.RequireRole(string(model.RoleMaster)))
 

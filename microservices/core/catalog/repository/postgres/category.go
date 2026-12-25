@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 func (r *repository) UpdateCategoryAvatarURL(ctx context.Context, id uuid.UUID, objectName string) error {

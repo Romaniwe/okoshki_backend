@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -91,6 +92,7 @@ func easyjson2f096870DecodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto(in
 		in.Consumed()
 	}
 }
+
 func easyjson2f096870EncodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto(out *jwriter.Writer, in ReviewResponse) {
 	out.RawByte('{')
 	first := true
@@ -161,6 +163,7 @@ func (v *ReviewResponse) UnmarshalJSON(data []byte) error {
 func (v *ReviewResponse) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson2f096870DecodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto(l, v)
 }
+
 func easyjson2f096870DecodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto1(in *jlexer.Lexer, out *CreateReviewRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -203,6 +206,7 @@ func easyjson2f096870DecodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto1(i
 		in.Consumed()
 	}
 }
+
 func easyjson2f096870EncodeGithubComRBSTeamOkoshkiMicroservicesCoreReviewsDto1(out *jwriter.Writer, in CreateReviewRequest) {
 	out.RawByte('{')
 	first := true

@@ -12,12 +12,12 @@ import (
 	"github.com/gorilla/mux"
 	httpSwagger "github.com/swaggo/http-swagger"
 
-	_ "github.com/RBS-Team/Okoshki/docs"
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/internal/server"
-	"github.com/RBS-Team/Okoshki/pkg/closer"
-	"github.com/RBS-Team/Okoshki/pkg/logger"
+	_ "github.com/Romaniwe/okoshki_backend/docs"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/internal/server"
+	"github.com/Romaniwe/okoshki_backend/pkg/closer"
+	"github.com/Romaniwe/okoshki_backend/pkg/logger"
 )
 
 type App struct {
@@ -102,6 +102,10 @@ func (a *App) initHTTPServer() error {
 	authMiddleware := middleware.NewAuthMiddleware(a.di.JWTManager())
 
 	router := mux.NewRouter()
+	router.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok"))
+	}).Methods(http.MethodGet)
 	router.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)
 
 	api := router.PathPrefix("/api/v1").Subrouter()
@@ -136,7 +140,7 @@ func (a *App) Run(ctx context.Context) error {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		if err := a.httpServer.Run(); err != nil && err != http.ErrServerClosed {
+		if err := a.httpServer.Run(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			serverErrors <- fmt.Errorf("http server error: %w", err)
 		}
 	}()
@@ -150,7 +154,7 @@ func (a *App) Run(ctx context.Context) error {
 		a.logger.Infof("shutting down servers due to context cancellation...")
 	}
 
-	if err := a.Stop(); err != nil {
+	if err := a.Stop(ctx); err != nil {
 		return fmt.Errorf("failed to gracefully stop application: %w", err)
 	}
 
@@ -159,15 +163,17 @@ func (a *App) Run(ctx context.Context) error {
 	return nil
 }
 
-func (a *App) Stop() error {
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), a.cfg.Auth.HTTP.ShutdownTimeout)
+func (a *App) Stop(ctx context.Context) error {
+	baseCtx := context.WithoutCancel(ctx)
+
+	shutdownCtx, cancel := context.WithTimeout(baseCtx, a.cfg.Auth.HTTP.ShutdownTimeout)
 	defer cancel()
 
 	if err := a.httpServer.Shutdown(shutdownCtx); err != nil {
 		a.logger.Errorf("http server shutdown error: %v", err)
 	}
 
-	closerCtx, closerCancel := context.WithTimeout(context.Background(), a.cfg.Auth.HTTP.ShutdownTimeout)
+	closerCtx, closerCancel := context.WithTimeout(baseCtx, a.cfg.Auth.HTTP.ShutdownTimeout)
 	defer closerCancel()
 
 	return a.closer.CloseAll(closerCtx)

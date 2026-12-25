@@ -7,10 +7,9 @@ auth:
     shutdownTimeout: 15s
     cors:
       allowedOrigins:
-        - "https://okoski.ru"
-        - "https://www.okoski.ru"
-        - "http://87.239.106.223:8080"
-        - "http://87.239.106.223:8000"
+        - "https://okoshki.safonov.org"
+        - "http://193.32.179.50:8080"
+        - "http://193.32.179.50:8000"
       allowedMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"]
       allowedHeaders:
         ["Content-Type", "Authorization", "X-CSRF-Token", "X-Requested-With"]
@@ -24,10 +23,9 @@ auth:
         tokenTTL: 15m
         secure: true # На проде будет true
         trustedOrigins:
-          - "https://okoski.ru"
-          - "https://www.okoski.ru"
-          - "http://87.239.106.223:8080"
-          - "http://87.239.106.223:8000"
+          - "https://okoshki.safonov.org"
+          - "http://193.32.179.50:8080"
+          - "http://193.32.179.50:8000"
   grpc:
     port: "9001"
   logger:
@@ -39,7 +37,7 @@ minio:
   accessKey: ""
   secretKey: ""
   useSSL: false
-  publicURL: "https://okoski.ru/minio"
+  publicURL: "https://okoshki.safonov.org/minio"
 
 db:
   host: "localhost"

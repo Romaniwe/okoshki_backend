@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/RBS-Team/Okoshki/pkg/jwtmanager"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/pkg/jwtmanager"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 const (

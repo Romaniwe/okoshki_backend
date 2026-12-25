@@ -1,13 +1,13 @@
-# Settings and configurations that are common for all containers
 x-minio-common: &minio-common
   image: minio/minio:latest
   command: server --console-address ":9001" http://minio{1...4}/data{1...2}
+  restart: unless-stopped
   expose:
     - "9000"
     - "9001"
   environment:
-    MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
-    MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:?MINIO_ACCESS_KEY is required}
+    MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?MINIO_SECRET_KEY is required}
   healthcheck:
     test: ["CMD", "mc", "ready", "local"]
     interval: 5s
@@ -16,15 +16,13 @@ x-minio-common: &minio-common
 
 services:
   core:
-    build:
-      context: ../
-      dockerfile: docker/core.Dockerfile
+    image: ghcr.io/romaniwe/okoshki_backend/core:${TAG:?TAG is required}
     container_name: okoshki-core-service
     restart: always
     env_file:
-      - ../.env.${APP_ENV:-dev}
+      - ../.env.${APP_ENV:-prod}
     environment:
-      - CONFIG_FILE=config.${APP_ENV:-dev}
+      - CONFIG_FILE=config.${APP_ENV:-prod}
     volumes:
       - ../config:/config:ro
     depends_on:
@@ -32,19 +30,25 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   db:
     image: postgres:15-alpine
     container_name: okoshki-postgres-db
     restart: always
     environment:
-      POSTGRES_USER: ${DB_USER:-dev_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev_password}
-      POSTGRES_DB: ${DB_NAME:-okoshki_db}
+      POSTGRES_USER: ${DB_USER:?DB_USER is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_DB: ${DB_NAME:?DB_NAME is required}
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-dev_user} -d ${DB_NAME:-okoshki_db}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 2s
       timeout: 5s
       retries: 10
@@ -54,15 +58,13 @@ services:
     container_name: okoshki-migrate
     volumes:
       - ../migrations:/migrations
-    command: [ "-path", "/migrations", "-database", "postgres://${DB_USER:-dev_user}:${DB_PASSWORD:-dev_password}@db:5432/${DB_NAME:-okoshki_db}?sslmode=disable", "up" ]
+    command: [ "-path", "/migrations", "-database", "postgres://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}?sslmode=disable", "up" ]
     depends_on:
       db:
         condition: service_healthy
 
   nginx:
-    build:
-      context: ../
-      dockerfile: docker/nginx.Dockerfile
+    image: ghcr.io/romaniwe/okoshki_backend/nginx:${TAG:?TAG is required}
     container_name: okoshki-nginx-frontend
     restart: always
     ports:
@@ -70,11 +72,14 @@ services:
       - "443:443"
       - "9000:9000"
     env_file:
-      - ../.env.${APP_ENV:-dev}
+      - ../.env.${APP_ENV:-prod}
     volumes:
-      - ${FRONT_PATH}:/usr/share/nginx/html:ro
+      - ${FRONT_PATH:?FRONT_PATH is required}:/usr/share/nginx/html:ro
       - ../nginx/certs:/etc/letsencrypt:ro        # Здесь будут лежать ключи
       - ../nginx/www:/var/www/certbot:ro          # Папка для проверки домена
+    command: >
+      /bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done &
+      nginx -g "daemon off;"'
     
     depends_on:
       - core

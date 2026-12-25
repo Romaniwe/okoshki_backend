@@ -7,9 +7,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/microservices/core/catalog/dto"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // parseMasterIDFromURL — для публичных эндпоинтов, где master_id задаётся в URL.

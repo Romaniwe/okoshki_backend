@@ -4,6 +4,7 @@ package response
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -47,6 +48,7 @@ func easyjson42239ddeDecodeGithubComRBSTeamOkoshkiPkgResponse(in *jlexer.Lexer, 
 		in.Consumed()
 	}
 }
+
 func easyjson42239ddeEncodeGithubComRBSTeamOkoshkiPkgResponse(out *jwriter.Writer, in ErrorResponse) {
 	out.RawByte('{')
 	first := true

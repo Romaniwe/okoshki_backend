@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/microservices/core/auth/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/auth/dto"
 )
 
 // CreateAccount хеширует пароль, создаёт запись user и возвращает новый userID.

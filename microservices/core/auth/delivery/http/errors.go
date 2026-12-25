@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 func (h *handler) handleAuthError(w http.ResponseWriter, err error) {

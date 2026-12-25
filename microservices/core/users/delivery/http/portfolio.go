@@ -6,10 +6,10 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/microservices/core/users/dto"
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 const (
@@ -62,7 +62,7 @@ func (h *handler) UploadPortfolioPhotos(w http.ResponseWriter, r *http.Request) 
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["files"]
 	if len(fileHeaders) == 0 {

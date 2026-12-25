@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/model"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
 )
 
 func (r *repository) SavePortfolioPhotos(ctx context.Context, photos []model.PortfolioPhoto) error {
@@ -19,7 +19,7 @@ func (r *repository) SavePortfolioPhotos(ctx context.Context, photos []model.Por
 	if err != nil {
 		return fmt.Errorf("[%s]: begin tx: %w", op, err)
 	}
-	defer tx.Rollback()
+	defer func() { _ = tx.Rollback() }()
 
 	stmt, err := tx.PrepareContext(ctx, `
 		INSERT INTO master_portfolio_photos (id, master_id, object_name, created_at, updated_at)

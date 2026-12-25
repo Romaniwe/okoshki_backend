@@ -3,8 +3,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // RequireRole проверяет, есть ли у пользователя нужная роль

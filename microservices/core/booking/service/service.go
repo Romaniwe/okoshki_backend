@@ -6,10 +6,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/RBS-Team/Okoshki/internal/model"
-	catalogDTO "github.com/RBS-Team/Okoshki/microservices/core/catalog/dto"
-	"github.com/RBS-Team/Okoshki/microservices/core/booking/dto"
-	usersDTO "github.com/RBS-Team/Okoshki/microservices/core/users/dto"
+	"github.com/Romaniwe/okoshki_backend/internal/model"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/booking/dto"
+	catalogDTO "github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	usersDTO "github.com/Romaniwe/okoshki_backend/microservices/core/users/dto"
 )
 
 type AppointmentRepository interface {
@@ -19,7 +19,7 @@ type AppointmentRepository interface {
 	GetAppointmentsByMasterID(ctx context.Context, masterID uuid.UUID, start, end time.Time, status model.AppointmentStatus) ([]model.Appointment, error)
 	GetAppointmentByID(ctx context.Context, id uuid.UUID) (*model.Appointment, error)
 	UpdateAppointmentStatus(ctx context.Context, id uuid.UUID, status model.AppointmentStatus, masterNote *string) error
-	DeleteManualBlock(ctx context.Context, id uuid.UUID, masterID uuid.UUID) error
+	DeleteManualBlock(ctx context.Context, id, masterID uuid.UUID) error
 }
 
 type CatalogProvider interface {
@@ -41,7 +41,7 @@ type Service interface {
 	GetMasterIDByUserID(ctx context.Context, userID uuid.UUID) (uuid.UUID, error)
 	GetClientAppointments(ctx context.Context, clientID uuid.UUID, limit, offset uint64) ([]dto.ClientAppointmentView, error)
 	GetMasterAppointments(ctx context.Context, masterID uuid.UUID, start, end time.Time, status model.AppointmentStatus) ([]dto.MasterAppointmentView, error)
-	UpdateAppointmentStatus(ctx context.Context, actorID uuid.UUID, appointmentID uuid.UUID, req dto.UpdateAppointmentStatusRequest, isClient bool) error
+	UpdateAppointmentStatus(ctx context.Context, actorID, appointmentID uuid.UUID, req dto.UpdateAppointmentStatusRequest, isClient bool) error
 	CreateManualBlock(ctx context.Context, masterID uuid.UUID, req dto.CreateManualBlockRequest) (*dto.CreateManualBlockResponse, error)
 	DeleteManualBlock(ctx context.Context, masterID, blockID uuid.UUID) error
 }

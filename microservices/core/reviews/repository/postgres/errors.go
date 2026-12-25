@@ -6,7 +6,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
 )
 
 var errNoRows = sql.ErrNoRows

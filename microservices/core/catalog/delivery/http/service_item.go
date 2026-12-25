@@ -8,10 +8,10 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/mailru/easyjson"
 
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/microservices/core/catalog/dto"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 // CreateServiceItem godoc
@@ -50,7 +50,7 @@ func (h *handler) CreateServiceItem(w http.ResponseWriter, r *http.Request) {
 
 	var req dto.CreateServiceItemRequest
 	if err := easyjson.UnmarshalFromReader(r.Body, &req); err != nil {
-		log.Warnf("[%s]: failed to unmarshal request: %v", op, err) 
+		log.Warnf("[%s]: failed to unmarshal request: %v", op, err)
 		response.BadRequestJSON(w)
 		return
 	}

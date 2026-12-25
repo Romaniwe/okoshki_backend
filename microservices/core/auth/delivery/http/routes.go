@@ -12,5 +12,4 @@ func (h *handler) RegisterRoutes(public, protected, csrfProtected *mux.Router) {
 	public.HandleFunc("/user/{id}", h.GetUserByUserID).Methods(http.MethodGet, http.MethodOptions)
 	csrfProtected.HandleFunc("/csrf-token", h.GetCSRFToken).Methods(http.MethodGet, http.MethodOptions)
 	csrfProtected.HandleFunc("/logout", h.Logout).Methods(http.MethodPost, http.MethodOptions)
-
 }

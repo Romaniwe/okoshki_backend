@@ -4,13 +4,13 @@ import (
 	"context"
 	"io"
 
-	"github.com/gorilla/mux"
 	"github.com/google/uuid"
+	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/microservices/core/catalog/dto"
+	"github.com/Romaniwe/okoshki_backend/microservices/core/catalog/dto"
 )
 
-//go:generate mockgen -destination=../../../../mocks/catalog/service/http/service_mock.go -package=mock_catalog_service github.com/RBS-Team/Okoshki/microservices/core/catalog/delivery/http IService
+//go:generate mockgen -destination=../../../../mocks/catalog/service/http/service_mock.go -package=mock_catalog_service github.com/Romaniwe/okoshki_backend/microservices/core/catalog/delivery/http IService
 type IService interface {
 	GetCategoryByID(ctx context.Context, id uuid.UUID) (*dto.Category, error)
 	GetAllCategories(ctx context.Context) ([]*dto.Category, error)

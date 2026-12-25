@@ -6,9 +6,9 @@ import (
 
 	"github.com/gorilla/mux"
 
-	"github.com/RBS-Team/Okoshki/internal/middleware"
-	"github.com/RBS-Team/Okoshki/internal/domain"
-	"github.com/RBS-Team/Okoshki/pkg/response"
+	"github.com/Romaniwe/okoshki_backend/internal/domain"
+	"github.com/Romaniwe/okoshki_backend/internal/middleware"
+	"github.com/Romaniwe/okoshki_backend/pkg/response"
 )
 
 const avatarMaxFileSize = 5 << 20 // 5 MB
@@ -55,7 +55,7 @@ func (h *handler) UploadMasterAvatar(w http.ResponseWriter, r *http.Request) {
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["file"]
 	if len(fileHeaders) == 0 {
@@ -127,7 +127,7 @@ func (h *handler) UploadClientAvatar(w http.ResponseWriter, r *http.Request) {
 		response.BadRequestJSON(w)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	fileHeaders := r.MultipartForm.File["file"]
 	if len(fileHeaders) == 0 {

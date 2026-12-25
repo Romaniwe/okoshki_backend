@@ -4,6 +4,7 @@ package dto
 
 import (
 	json "encoding/json"
+
 	easyjson "github.com/mailru/easyjson"
 	jlexer "github.com/mailru/easyjson/jlexer"
 	jwriter "github.com/mailru/easyjson/jwriter"
@@ -68,6 +69,7 @@ func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(in
 		in.Consumed()
 	}
 }
+
 func easyjson1c21b86fEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(out *jwriter.Writer, in WorkIntervalList) {
 	out.RawByte('{')
 	first := true
@@ -114,6 +116,7 @@ func (v *WorkIntervalList) UnmarshalJSON(data []byte) error {
 func (v *WorkIntervalList) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto(l, v)
 }
+
 func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(in *jlexer.Lexer, out *WorkInterval) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -168,6 +171,7 @@ func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(i
 		in.Consumed()
 	}
 }
+
 func easyjson1c21b86fEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(out *jwriter.Writer, in WorkInterval) {
 	out.RawByte('{')
 	first := true
@@ -223,6 +227,7 @@ func (v *WorkInterval) UnmarshalJSON(data []byte) error {
 func (v *WorkInterval) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto1(l, v)
 }
+
 func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(in *jlexer.Lexer, out *ReplaceWorkIntervalsForDateRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -280,6 +285,7 @@ func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(i
 		in.Consumed()
 	}
 }
+
 func easyjson1c21b86fEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(out *jwriter.Writer, in ReplaceWorkIntervalsForDateRequest) {
 	out.RawByte('{')
 	first := true
@@ -331,6 +337,7 @@ func (v *ReplaceWorkIntervalsForDateRequest) UnmarshalJSON(data []byte) error {
 func (v *ReplaceWorkIntervalsForDateRequest) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto2(l, v)
 }
+
 func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto3(in *jlexer.Lexer, out *IntervalInput) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -367,6 +374,7 @@ func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto3(i
 		in.Consumed()
 	}
 }
+
 func easyjson1c21b86fEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto3(out *jwriter.Writer, in IntervalInput) {
 	out.RawByte('{')
 	first := true
@@ -407,6 +415,7 @@ func (v *IntervalInput) UnmarshalJSON(data []byte) error {
 func (v *IntervalInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
 	easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto3(l, v)
 }
+
 func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto4(in *jlexer.Lexer, out *CreateWorkIntervalRequest) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
@@ -449,6 +458,7 @@ func easyjson1c21b86fDecodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto4(i
 		in.Consumed()
 	}
 }
+
 func easyjson1c21b86fEncodeGithubComRBSTeamOkoshkiMicroservicesCoreCatalogDto4(out *jwriter.Writer, in CreateWorkIntervalRequest) {
 	out.RawByte('{')
 	first := true
