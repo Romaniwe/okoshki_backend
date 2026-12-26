@@ -160,6 +160,13 @@ tasks:
           cp {{.CERT_DIR}}/fullchain.pem {{.CERT_DIR}}/chain.pem
         fi
       - task: up-prod
+      - "{{.PROD}} restart nginx"
+      - |
+        for i in $(seq 1 30); do
+          curl -s -o /dev/null http://localhost/ && exit 0
+          sleep 1
+        done
+        echo "nginx не поднялся на порту 80"; docker logs --tail 20 okoshki-nginx-frontend; exit 1
       - "{{.PROD}} stop certbot"
       - rm -rf nginx/certs/live/{{.DOMAIN}} nginx/certs/archive/{{.DOMAIN}} nginx/certs/renewal/{{.DOMAIN}}.conf
       - |
@@ -167,7 +174,7 @@ tasks:
           --email {{.EMAIL}} --agree-tos --no-eff-email {{.CERTBOT_FLAGS}} \
           -d {{.DOMAIN}}
       - "{{.PROD}} start certbot"
-      - "{{.PROD}} exec nginx nginx -s reload"
+      - "{{.PROD}} exec -T nginx nginx -s reload"
     status:
       - test -f {{.CERT_DIR}}/fullchain.pem && openssl x509 -checkend 86400 -noout -in {{.CERT_DIR}}/fullchain.pem
 
